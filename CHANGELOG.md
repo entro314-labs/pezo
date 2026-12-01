@@ -10,6 +10,13 @@ The release pipeline refuses to release a tag `vX.Y.Z` without a matching
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-01
+
+### Changed
+
+- Built with Rust 1.100.1 and Tauri 2.13, with the latest frontend and Rust
+  dependencies.
+
 ## [0.2.0] - 2026-12-01
 
 First published release (GitHub releases on entro314-labs/pezo).
