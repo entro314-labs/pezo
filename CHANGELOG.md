@@ -10,6 +10,10 @@ The release pipeline refuses to release a tag `vX.Y.Z` without a matching
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
+First published release (GitHub releases on entro314-labs/pezo).
+
 ### Added
 
 - Wine & Proton build management (Settings → Wine & Proton, `pezo wine …`):
