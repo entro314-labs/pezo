@@ -94,7 +94,7 @@ jobs:
   # fail a release that already shipped.
   flatpak:
     needs: release
-    uses: entro314-labs/tauri-release-kit/.github/workflows/flatpak.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
+    uses: entro314-labs/tauri-release-kit/.github/workflows/flatpak.yml@b578a6c6571b53aa569fc71b064a3161ac9ef381
     permissions:
       contents: write
     with:
