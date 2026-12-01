@@ -38,17 +38,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The repo's checks, run against the tag before anything is built (they no longer run on push).
+  tests:
+    uses: ./.github/workflows/tests.yml
+    permissions:
+      contents: read
+      pull-requests: read
+    secrets: inherit
+
   release:
+    needs: tests
     # Pinned to a reviewed commit, NOT @main: this workflow runs with
     # `contents: write`, so a mutable external ref would let any push to the
     # kit's default branch publish releases here. Bump deliberately after
     # reviewing the diff.
     # fee0d83 = "Add packaging documentation and templates for Linux and App
     # Store" (2026-08-19).
-    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@fee0d83d27110a46c01dc918bd7614dc7ac89dea
+    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     permissions:
       contents: write
       pull-requests: write
+      id-token: write          # build-provenance attestation (Sigstore)
+      attestations: write      # stores the attestation on this repo
     with:
       app_display_name: 'Pezo'
       project_path: '.'
@@ -83,7 +94,7 @@ jobs:
   # fail a release that already shipped.
   flatpak:
     needs: release
-    uses: entro314-labs/tauri-release-kit/.github/workflows/flatpak.yml@fee0d83d27110a46c01dc918bd7614dc7ac89dea
+    uses: entro314-labs/tauri-release-kit/.github/workflows/flatpak.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     permissions:
       contents: write
     with:
@@ -101,7 +112,7 @@ jobs:
   # run it until the key exists.
   aur:
     needs: release
-    uses: entro314-labs/tauri-release-kit/.github/workflows/aur.yml@fee0d83d27110a46c01dc918bd7614dc7ac89dea
+    uses: entro314-labs/tauri-release-kit/.github/workflows/aur.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
     with:
       tag: ${{ inputs.tag || '' }}
       # The -bin suffix is required by Arch for prebuilt binaries.
@@ -113,3 +124,27 @@ jobs:
       provides: 'pezo'
       conflicts: 'pezo'
     secrets: inherit
+
+  # The [entro314] pacman repository (repo.entro314.com): stable releases only (a prerelease
+  # skips it with a notice). ARCH_REPO_TOKEN and LINUX_GPG_* are organization secrets.
+  arch-repo:
+    needs: release
+    if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
+    uses: entro314-labs/tauri-release-kit/.github/workflows/arch-repo.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
+    permissions:
+      contents: read
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      pkgname: 'pezo'
+      pkgdesc: 'Offline game library manager'
+      url: 'https://github.com/entro314-labs/pezo'
+      license: 'MIT'
+      maintainer: 'Dominikos Pritis <hey@myroomie.gr>'
+      conflicts: 'pezo-bin'
+      repo_name: 'entro314'
+      pages_repo: 'entro314-labs/pacman-repo'
+    secrets:
+      ARCH_REPO_TOKEN: ${{ secrets.ARCH_REPO_TOKEN }}
+      LINUX_GPG_PRIVATE_KEY: ${{ secrets.LINUX_GPG_PRIVATE_KEY }}
+      LINUX_GPG_PASSPHRASE: ${{ secrets.LINUX_GPG_PASSPHRASE }}
+      LINUX_GPG_KEY_ID: ${{ secrets.LINUX_GPG_KEY_ID }}

@@ -4,10 +4,10 @@
 name: Rust checks
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  # Runs only inside the release flow: release.yml calls it on a version tag before anything is
+  # built. Never on pushes or pull requests. Run it by hand from the Actions tab when you want it.
+  workflow_call:
+  workflow_dispatch:
 
 concurrency:
   group: rust-checks-${{ github.ref }}
