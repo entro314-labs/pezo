@@ -7,14 +7,14 @@ authors.workspace = true
 description = "Pezo desktop app: offline game library manager for Linux"
 
 [build-dependencies]
-tauri-build = { version = "2.7.6", features = [] }
+tauri-build = { version = "2.8.0", features = [] }
 
 [dependencies]
 pezo-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-tauri = { version = "2.12.7", features = [] }
-tauri-plugin-dialog = "2.8.4"
+tauri = { version = "2.13.0", features = [] }
+tauri-plugin-dialog = "2.9.0"
 tauri-plugin-opener = "2.7.3"
 tauri-plugin-single-instance = "2"
 tauri-plugin-window-state = "2"
