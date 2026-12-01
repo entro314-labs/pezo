@@ -59,6 +59,10 @@ The release pipeline refuses to release a tag `vX.Y.Z` without a matching
 - SQLite updated: rusqlite 0.40 to 0.43 brings a libsqlite3-sys without
   RUSTSEC-2026-0459.
 
+### Removed
+
+- Automated test suite (Rust unit tests) and the `cargo test` run in CI.
+
 ## [0.1.0] - 2026-08-19
 
 ### Added

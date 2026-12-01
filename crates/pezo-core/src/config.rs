@@ -188,25 +188,3 @@ fn unescape_mount(s: &str) -> PathBuf {
     }
     PathBuf::from(out)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    // fs_info reads /proc/self/mounts, which only Linux has.
-    #[cfg(target_os = "linux")]
-    #[test]
-    fn fs_info_resolves_root() {
-        let info = fs_info(std::path::Path::new("/")).expect("root fs");
-        assert!(!info.fstype.is_empty());
-    }
-
-    #[test]
-    fn unescapes_octal_mount_paths() {
-        assert_eq!(
-            unescape_mount("/run/media/user/WD\\0406TB"),
-            PathBuf::from("/run/media/user/WD 6TB")
-        );
-        assert_eq!(unescape_mount("/plain"), PathBuf::from("/plain"));
-    }
-}

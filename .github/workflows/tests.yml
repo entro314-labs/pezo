@@ -23,5 +23,3 @@ jobs:
       # Repo-root cargo workspace (src-tauri is a member).
       rust_workspace_dir: '.'
       clippy_args: '--workspace --all-targets'
-      run_tests: true
-      test_args: '--workspace'

@@ -82,7 +82,6 @@ mise install            # node 24 + rust 1.97
 pnpm install
 pnpm tauri dev          # desktop app (vite dev server + tauri)
 cargo run -p pezo-cli -- --help
-cargo test --workspace  # core unit tests
 pnpm build              # typecheck (tsc / TS7) + vite production build
 pnpm lint               # oxlint
 ```

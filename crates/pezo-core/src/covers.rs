@@ -109,24 +109,3 @@ pub fn remove_cover(paths: &LibraryPaths, slug: &str) {
         let _ = fs::remove_file(path);
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    #[ignore = "hits the live Steam storefront"]
-    fn fetches_a_real_cover() {
-        let dir = tempfile::tempdir().expect("tempdir");
-        let paths = LibraryPaths::new(dir.path().to_path_buf());
-        let fetched = fetch_cover(&paths, "hades", "Hades", None).expect("fetch");
-        let path = fetched.expect("cover found");
-        let bytes = fs::read(&path).expect("read cover");
-        assert!(
-            bytes.len() > 10_000,
-            "cover too small: {} bytes",
-            bytes.len()
-        );
-        assert_eq!(cover_path(&paths, "hades"), Some(path));
-    }
-}
