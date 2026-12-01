@@ -112,7 +112,7 @@ jobs:
   # run it until the key exists.
   aur:
     needs: release
-    uses: entro314-labs/tauri-release-kit/.github/workflows/aur.yml@8fb99110b9eabc3223300a6bd15e001ce1b89a9e
+    uses: entro314-labs/tauri-release-kit/.github/workflows/aur.yml@b578a6c6571b53aa569fc71b064a3161ac9ef381
     with:
       tag: ${{ inputs.tag || '' }}
       # The -bin suffix is required by Arch for prebuilt binaries.
