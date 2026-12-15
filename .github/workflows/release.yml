@@ -54,7 +54,7 @@ jobs:
     # reviewing the diff.
     # fee0d83 = "Add packaging documentation and templates for Linux and App
     # Store" (2026-08-19).
-    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@335db2d9a9fadab6ee8b552cc5006321d855b5de
+    uses: entro314-labs/tauri-release-kit/.github/workflows/release.yml@5c6a23ee1868283a6f208fefe979649495160f44
     permissions:
       contents: write
       pull-requests: write
