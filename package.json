@@ -24,13 +24,13 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@tauri-apps/cli": "^2.13.0",
-    "@types/react": "^19.3.3",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "oxlint": "^1.96.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "oxlint": "^1.99.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.1.0-dev.20261201.1",
-    "vite": "^8.4.0"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }
